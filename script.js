@@ -121,7 +121,7 @@ document.getElementById("reactionStart").addEventListener("click", function(even
 });
 
 // Reaction Gameplay Event Listener
-document.body.addEventListener("click", function() {
+document.body.addEventListener("mousedown", function() {
     const reactionSection = document.getElementById("reaction");
 
     const reactionGameplay = document.getElementById("reactionGameplay");
