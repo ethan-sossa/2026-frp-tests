@@ -101,10 +101,10 @@ setBackground(COLORS.default);
 // Start Button Event Listener
 startButton.addEventListener("click", function(event) {
     event.stopPropagation();
-
-    const orderNumber = Number(
+    let orderNumber = 1
+    orderNumber = Number(
         document.getElementById("orderSelect").value
-    );
+    ) || 1;
 
     currentOrder = testOrders[orderNumber - 1];
 
@@ -549,7 +549,7 @@ resultsForm.addEventListener("submit", async function(event) {
 
     const templateParams = {
         participant_name: name,
-        participant_contact: contact,
+        participant_contact: contact || "blank",
 
         submission_date: new Date().toLocaleString(),
 
@@ -573,7 +573,7 @@ resultsForm.addEventListener("submit", async function(event) {
         resultsSent = true;
 
         sendResults.textContent = "RESULTS SENT";
-        sendStatus.textContent = "Results successfully submitted!";
+        sendStatus.textContent = "Results successfully submitted! You may close this window.";
         sendStatus.style.color = "#00cc00";
 
         document.getElementById("participantName").disabled = true;
