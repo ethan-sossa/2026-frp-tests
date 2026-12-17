@@ -16,11 +16,37 @@
         <h1>Welcome!</h1>
         <p>This website contains three cognitive performance tests.
             <br> Click <strong>BEGIN</strong> to start whenever you're ready.</p>
-        <button class="button" id="startButton">BEGIN</button>
-        </select>
-        <section id="orderSelect">
+        <label>
+            <input type="checkbox" id="informationConsent">
+            I have read the information below and understand what participation involves.
+        </label>
+        <details id="testInformation">
+            <summary>Test Information</summary>
+            <p>
+                Hello, my name is Ethan Sossa and I am a freshman at the Marine Academy of Technology and Environmental Science.
+                I am conducting a project titled “Do Room Temperature and Brightness Affect Cognitive Performance?”<br><br>
+
+                This test will have the participant (you) complete three cognitive performance tests: a reaction time test, 
+                a memory test, and a Stroop test. You are participating as a control, meaning no specified temperature or brightness
+                is necessary. Test results are collected and stored in a spreadsheet only accessible to me and my mentors.
+                <br><br>
+                Participation is voluntary and you may withdraw at any time. You may request withdrawal of your data at any time
+                before 16 January 2027 by contacting me at <a href="mailto:41861@ocvts.org">41861@ocvts.org</a> or my cellphone.
+                <br><br>
+                <strong>CONFIDENTIALITY STATEMENT</strong><br>
+                Your data will be considered confidential and will not be shared with anyone outside of my mentors and me.
+                Your data will be stored in a spreadsheet that is only accessible to me and my mentors.
+                Your data will be stored until 23 January 2027, when the project is expected to be completed,
+                at which point it will be deleted. If you have any questions about the project, please contact me
+                at <a href="mailto:41861@ocvts.org">41861@ocvts.org</a> or my cellphone.
+                <br><br>
+                <strong>YOUR PARTICIPATION IN THIS PROJECT IS GREATLY APPRECIATED!</strong>
+            </p>
+        </details>
+        <button class="button" id="startButton" disabled>BEGIN</button>
+        <select id="orderSelect" hidden>
             <option value="1">1 - RMS</option>
-        </section>
+        </select>
     </section>
 
     <section id="reaction">

@@ -8,6 +8,7 @@ emailjs.init({
 
 const DEBUG_MODE = true;
 const startButton = document.getElementById("startButton");
+const informationConsent = document.getElementById("informationConsent");
 const reactionMessage = document.getElementById("reactionMessage");
 
 const totalTrials = 10;
@@ -99,8 +100,14 @@ function startReactionTrial() {
 setBackground(COLORS.default);
 
 // Start Button Event Listener
+informationConsent.addEventListener("change", function() {
+    startButton.disabled = !informationConsent.checked;
+});
+
 startButton.addEventListener("click", function(event) {
     event.stopPropagation();
+    if (!informationConsent.checked) return;
+
     let orderNumber = 1
     orderNumber = Number(
         document.getElementById("orderSelect").value

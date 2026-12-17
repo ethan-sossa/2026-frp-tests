@@ -47,6 +47,21 @@ body {
     outline-offset: 3px;
 }
 
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#testInformation {
+    margin: 16px 0;
+}
+
+#testInformation summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
 section {
     display: none;
     max-width: 600px;
@@ -97,6 +112,10 @@ section {
 #finalResults {
     white-space: pre-line;
     line-height: 2;
+}
+
+a {
+    color: cyan;
 }
 
 #finalResults {
