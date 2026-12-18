@@ -4,147 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cognitive Performance Tests</title>
-    <link rel="stylesheet" href="style.css" />
-    <script
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"
-        defer>
-    </script>
-    <script src="script.js" defer></script>
+    <style>
+:root {
+    --background-color: #19222d;
+}
+
+body {
+    background-color: var(--background-color);
+    font-family: Helvetica, Arial, sans-serif;
+    color: white;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    box-sizing: border-box;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+h1 {
+    font-weight: normal;
+}
+a {
+    color: #00bfff;
+}
+    </style>
 </head>
 <body>
     <section id="welcome">
-        <h1>Welcome!</h1>
-        <p>This website contains three cognitive performance tests.
-            <br> Click <strong>BEGIN</strong> to start whenever you're ready.</p>
-        <label for="orderSelect">Test Order:</label>
-
-        <select id="orderSelect">
-            <option value="1">1 - RMS</option>
-            <option value="2">2 - MSR</option>
-            <option value="3">3 - SRM</option>
-            <option value="4">4 - RSM</option>
-            <option value="5">5 - SMR</option>
-            <option value="6">6 - MRS</option>
-        </select>
-        <button class="button" id="startButton">BEGIN</button>
-    </section>
-
-    <section id="reaction">
-        <div id="reactionInstructions">
-        <h1>REACTION TIME TEST</h1>
-        <p>Click start for the first test. The goal is to click as fast as you can after the screen turns green.</p>
-        <button class="button" id="reactionStart">START TEST</button>
-        </div>
-        <div id="reactionGameplay" style="display: none;">
-            <h1 id="reactionMessage">Click to begin</h1>
-            <p id="reactionProgress"></p>
-            <div id="reactionEnd" style="display: none;"><button class="button" id="showMemory">CONTINUE</button></div>
-        </div>
-    </section>
-
-    <section id="memory">
-        <div id="memoryInstructions">
-            <h1>MEMORY TEST</h1>
-            <p>Click start for the memory test. You will have 10 seconds to memorize twelve numbers.</p>
-            <button class="button" id="memoryStart">START TEST</button>
-        </div>
-        <div id="memoryGameplay" style="display: none;">
-            <h1 id="memorySequence" style="font-family: monospace;"></h1>
-            <p id="memoryTimer"></p>
-        </div>
-        <div id="memoryRecall" style="display: none;">
-            <h2>Enter the digits you remember:</h2>
-            <input
-                type="text"
-                id="memoryInput"
-                inputmode="numeric"
-                maxlength="12"
-                autocomplete="off"
-            >
-            <button class="button" id="memorySubmit">SUBMIT</button>
-        </div>
-        <div id="memoryResults" style="display: none;">
-            <p id="memoryScore"></p>
-            <button class="button" id="memoryNext">CONTINUE</button>
-        </div>
-    </section>
-
-    <section id="stroop">
-        <div id="stroopInstructions">
-            <h1>STROOP TEST</h1>
-            <p>Click start for the Stroop test. You will be shown a color word in a different color.
-                <br> Use the R, Y, B, and G keys (<span style="color: #ff3232;">Red</span>, <span style="color: yellow;">Yellow</span>, <span style="color: #0389ff;">Blue</span>, <span style="color: #00cc00;">Green</span>) to indicate the color of the text as quickly as possible, or click the corresponding button.
-                <br> There will be 30 trials.
-            </p>
-            <button class="button" id="stroopStart">START TEST</button>
-        </div>
-        <div id="stroopGameplay" style="display: none;">
-            <h1 id="stroopCountdown" style="display: none;"></h1>
-            <div id="stroopActiveTest" style="display: none;">
-                <p id="stroopProgress"></p>
-                <h1 id="stroopWord"></h1>
-                <p id="stroopFeedback"></p>
-                <div id="stroopButtons">
-                    <button class="button" data-color="red">RED</button>
-                    <button class="button" data-color="yellow">YELLOW</button>
-                    <button class="button" data-color="blue">BLUE</button>
-                    <button class="button" data-color="green">GREEN</button>
-                </div>
-            </div>
-        </div>
-        <div id="stroopResults" style="display: none;">
-            <p>Stroop test complete!</p>
-            <p id="stroopAccuracy"></p>
-            <p id="stroopAverageTime"></p>
-            <button class="button" id="finish">FINISH</button>
-        </div>
-    </section>
-    <section id="end" style="display: none;">
-        <h1>Thank you!</h1>
-        <p>The test has concluded.</p>
-
-        <p id="finalResults"></p>
-
-        <form id="resultsForm">
-            <label for="participantName">Name:</label>
-            <input
-                type="text"
-                id="participantName"
-                placeholder="Enter your name"
-                maxlength="100"
-                required
-            >
-
-            <label for="participantContact">Contact:</label>
-            <input
-                type="text"
-                id="participantContact"
-                placeholder="Email or other contact method"
-                maxlength="150"
-                required
-            >
-
-            <p>
-                Your information and test results will be
-                emailed to the researcher through EmailJS
-                when you submit this form.
-            </p>
-
-            <label>
-                <input type="checkbox" id="resultsConsent" required>
-                I agree to send my information and results.
-            </label>
-
-            <button
-                class="button"
-                id="sendResults"
-                type="submit"
-            >
-            SEND RESULTS
-            </button>
-
-            <p id="sendStatus" role="status"></p>
-        </form>
+        <h1><strong>Welcome!</strong> (But goodbye!)</h1>
+        <p>Testing has concluded. Thank you for participating!</p>
+        <p>An version of the tests with no connection to the FRP is available <a href="tests.html">here</a>.</p>
     </section>
 </body>
 </html>

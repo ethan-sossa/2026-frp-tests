@@ -1,14 +1,210 @@
-emailjs.init({
-    publicKey: "JWPux9QGijZRQVy3a",
-    blockHeadless: true,
-    limitRate: {
-        throttle: 5000
-    }
-});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Performance Tests</title>
+    <style>
+:root {
+    --background-color: #19222d;
+}
 
+body {
+    background-color: var(--background-color);
+    font-family: Helvetica, Arial, sans-serif;
+    color: white;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    box-sizing: border-box;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.button {
+    background-color: #ffffff;
+    color: var(--background-color);
+    border: none;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button:focus-visible {
+    outline: 3px solid #0389ff;
+    outline-offset: 3px;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+section {
+    display: none;
+    max-width: 600px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#welcome {
+    display: block;
+}
+
+#memoryResults {
+    width: 100%;
+    text-align: center;
+}
+
+#memoryNext {
+    display: block;
+    margin: 10px auto;
+}
+
+#stroopButtons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 320px);
+    margin: 20px auto;
+}
+
+#stroopButtons .button {
+    padding: 16px;
+    min-height: 52px;
+    touch-action: manipulation;
+}
+
+#stroopWord {
+    font-size: clamp(40px, 10vw, 72px);
+    font-weight: bold;
+}
+
+#stroopFeedback {
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 24px;
+    margin: 10px 0;
+}
+
+#finalResults {
+    white-space: pre-line;
+    line-height: 2;
+}
+
+#finalResults {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+    </style>
+</head>
+<body>
+    <section id="welcome">
+        <h1>Welcome!</h1>
+        <p>This is a standalone HTML that contains the three tests.
+            <br> Click <strong>BEGIN</strong> to start whenever you're ready, or Press Ctrl+Shift+1, Ctrl+Shift+2, or Ctrl+Shift+3 to try the Reaction Time Test, Memory Test, or Stroop Test respectively.</p>
+        <button class="button" id="startButton">BEGIN</button>
+    </section>
+
+    <section id="reaction">
+        <div id="reactionInstructions">
+        <h1>REACTION TIME TEST</h1>
+        <p>Click start for the first test. The goal is to click as fast as you can after the screen turns green.</p>
+        <button class="button" id="reactionStart">START TEST</button>
+        </div>
+        <div id="reactionGameplay" style="display: none;">
+            <h1 id="reactionMessage">Click to begin</h1>
+            <p id="reactionProgress"></p>
+            <div id="reactionEnd" style="display: none;"><button class="button" id="showMemory">CONTINUE</button></div>
+        </div>
+    </section>
+
+    <section id="memory">
+        <div id="memoryInstructions">
+            <h1>MEMORY TEST</h1>
+            <p>Click start for the memory test. You will have 10 seconds to memorize twelve numbers.</p>
+            <button class="button" id="memoryStart">START TEST</button>
+        </div>
+        <div id="memoryGameplay" style="display: none;">
+            <h1 id="memorySequence" style="font-family: monospace;"></h1>
+            <p id="memoryTimer"></p>
+        </div>
+        <div id="memoryRecall" style="display: none;">
+            <h2>Enter the digits you remember:</h2>
+            <input
+                type="text"
+                id="memoryInput"
+                inputmode="numeric"
+                maxlength="12"
+                autocomplete="off"
+            >
+            <button class="button" id="memorySubmit">SUBMIT</button>
+        </div>
+        <div id="memoryResults" style="display: none;">
+            <p id="memoryScore"></p>
+            <button class="button" id="memoryNext">CONTINUE</button>
+        </div>
+    </section>
+
+    <section id="stroop">
+        <div id="stroopInstructions">
+            <h1>STROOP TEST</h1>
+            <p>Click start for the Stroop test. You will be shown a color word in a different color.
+                <br> Use the R, Y, B, and G keys (<span style="color: #ff3232;">Red</span>, <span style="color: yellow;">Yellow</span>, <span style="color: #0389ff;">Blue</span>, <span style="color: #00cc00;">Green</span>) to indicate the color of the text as quickly as possible, or click the corresponding button.
+                <br> There will be 30 trials.
+            </p>
+            <button class="button" id="stroopStart">START TEST</button>
+        </div>
+        <div id="stroopGameplay" style="display: none;">
+            <h1 id="stroopCountdown" style="display: none;"></h1>
+            <div id="stroopActiveTest" style="display: none;">
+                <p id="stroopProgress"></p>
+                <h1 id="stroopWord"></h1>
+                <p id="stroopFeedback"></p>
+                <div id="stroopButtons">
+                    <button class="button" data-color="red">RED</button>
+                    <button class="button" data-color="yellow">YELLOW</button>
+                    <button class="button" data-color="blue">BLUE</button>
+                    <button class="button" data-color="green">GREEN</button>
+                </div>
+            </div>
+        </div>
+        <div id="stroopResults" style="display: none;">
+            <p>Stroop test complete!</p>
+            <p id="stroopAccuracy"></p>
+            <p id="stroopAverageTime"></p>
+            <button class="button" id="finish">FINISH</button>
+        </div>
+    </section>
+    <section id="end" style="display: none;">
+        <h1>Thank you!</h1>
+        <p>The test has concluded.</p>
+        <p id="finalResults"></p>
+    </section>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
 const DEBUG_MODE = true;
 const startButton = document.getElementById("startButton");
-const informationConsent = document.getElementById("informationConsent");
 const reactionMessage = document.getElementById("reactionMessage");
 
 const totalTrials = 10;
@@ -33,17 +229,7 @@ const COLORS = {
     result: "#0389ff"
 };
 
-const testOrders = [
-    ["reaction", "memory", "stroop"],
-    ["memory", "stroop", "reaction"],
-    ["stroop", "reaction", "memory"],
-    ["reaction", "stroop", "memory"],
-    ["stroop", "memory", "reaction"],
-    ["memory", "reaction", "stroop"]
-];
-
-const orderNumber = 1; // Change from 1 to 6
-let currentOrder = testOrders[0];
+const currentOrder = ["reaction", "memory", "stroop"];
 
 // Display Functions
 
@@ -99,22 +285,8 @@ function startReactionTrial() {
 // Setup
 setBackground(COLORS.default);
 
-// Start Button Event Listener
-informationConsent.addEventListener("change", function() {
-    startButton.disabled = !informationConsent.checked;
-});
-
 startButton.addEventListener("click", function(event) {
     event.stopPropagation();
-    if (!informationConsent.checked) return;
-
-    let orderNumber = 1
-    orderNumber = Number(
-        document.getElementById("orderSelect").value
-    ) || 1;
-
-    currentOrder = testOrders[orderNumber - 1];
-
     showSection(currentOrder[0]);
 });
 
@@ -517,85 +689,7 @@ function showFinalResults() {
         `Stroop Response Time: ${ACRT} ms\n` +
         `Stroop Accuracy: ${averageStroopAccuracy}%`;
 
-        // Email Submission
-
-const resultsForm = document.getElementById("resultsForm");
-const sendResults = document.getElementById("sendResults");
-const sendStatus = document.getElementById("sendStatus");
-
-let resultsSent = false;
-
-resultsForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    if (resultsSent || sendResults.disabled) return;
-
-    // Verify that all tests are complete
-    if (
-        reactionTimes.length !== totalTrials ||
-        memoryScores.length !== totalMemoryTrials ||
-        !memorySummaryShown ||
-        stroopResults.length !== totalStroopTrials
-    ) {
-        sendStatus.textContent = "Please complete all tests first.";
-        return;
-    }
-
-    const name = document.getElementById("participantName").value.trim();
-    const contact = document.getElementById("participantContact").value.trim();
-
-    if (!name || !contact) {
-        sendStatus.textContent = "Please complete all fields.";
-        return;
-    }
-
-    // Prevent repeated submissions
-    sendResults.disabled = true;
-    sendResults.textContent = "SENDING...";
-    sendStatus.textContent = "";
-
-    const templateParams = {
-        participant_name: name,
-        participant_contact: contact || "blank",
-
-        submission_date: new Date().toLocaleString(),
-
-        test_order: currentOrder
-            .map(test => test[0].toUpperCase())
-            .join(""),
-
-        reaction_time: Reaction,
-        memory_accuracy: memoryResults,
-        stroop_time: ACRT === "N/A" ? "N/A" : `${ACRT} ms`,
-        stroop_accuracy: averageStroopAccuracy
-    };
-
-    try {
-        await emailjs.send(
-            "service_muovoel",
-            "template_bgkszko",
-            templateParams
-        );
-
-        resultsSent = true;
-
-        sendResults.textContent = "RESULTS SENT";
-        sendStatus.textContent = "Results successfully submitted! You may close this window.";
-        sendStatus.style.color = "#00cc00";
-
-        document.getElementById("participantName").disabled = true;
-        document.getElementById("participantContact").disabled = true;
-        document.getElementById("resultsConsent").disabled = true;
-
-    } catch (error) {
-        console.error("EmailJS error:", error);
-
-        sendStatus.textContent =
-            "Failed to send results. Please try again.";
-
-        sendStatus.style.color = "#ff3232";
-
-        sendResults.disabled = false;
-        sendResults.textContent = "SEND RESULTS";
-    }
-});
+        });
+    </script>
+</body>
+</html>
